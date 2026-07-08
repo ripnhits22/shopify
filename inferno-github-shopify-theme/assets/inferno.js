@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const e=document.querySelector('.embers');if(!e)return;for(let i=0;i<32;i++){const s=document.createElement('span');s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*5+'s';s.style.animationDuration=3+Math.random()*5+'s';e.appendChild(s)}});

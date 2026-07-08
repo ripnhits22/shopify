@@ -1,0 +1,34 @@
+<section class="hero inferno-section">
+  <div class="embers"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="subhead">{{ section.settings.subheading }}</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+      <a class="btn ghost" href="/collections/all">View Packs</a>
+    </div>
+  </div>
+  <div class="pack-stage">
+    <div class="glow"></div>
+    {% if section.settings.pack_image != blank %}
+      <img src="{{ section.settings.pack_image | image_url: width: 900 }}" alt="Inferno Pack" loading="eager">
+    {% else %}
+      <img src="{{ 'inferno-pack.png' | asset_url }}" alt="Inferno Pack" loading="eager">
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Inferno hero",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"LIMITED DROP • PREMIUM TCG PACKS"},
+    {"type":"text","id":"heading","label":"Heading","default":"ELEVATE YOUR COLLECTION"},
+    {"type":"textarea","id":"subheading","label":"Subheading","default":"Open the heat. Chase rare cards. Build your collection with a premium pack experience made for serious collectors."},
+    {"type":"text","id":"button_text","label":"Button text","default":"Shop the Drop"},
+    {"type":"url","id":"button_link","label":"Button link","default":"/collections/all"},
+    {"type":"image_picker","id":"pack_image","label":"Pack image"}
+  ],
+  "presets": [{"name":"Inferno hero"}]
+}
+{% endschema %}
